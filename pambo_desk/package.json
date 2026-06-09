@@ -1,0 +1,16 @@
+{
+  "name": "pambo_desk",
+  "version": "1.0.0",
+  "description": "Pambo Desktop App — Electron UI",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsc && electron dist/main.js",
+    "build": "tsc",
+    "start": "electron dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "electron": "^42.3.3",
+    "typescript": "^5.8.3"
+  }
+}

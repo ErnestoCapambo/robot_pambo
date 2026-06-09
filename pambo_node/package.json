@@ -1,0 +1,25 @@
+{
+  "name": "pambo_node",
+  "version": "1.0.0",
+  "description": "Pambo Node Bridge — middleware entre Electron e Python",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "axios": "^1.9.0",
+    "dotenv": "^16.5.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "ts-node": "^10.9.2",
+    "@types/node": "^22.15.0",
+    "@types/express": "^5.0.3",
+    "@types/cors": "^2.8.17"
+  },
+  "type": "commonjs"
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pambo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Barra de título customizada (janela frameless) -->
+    <div id="titlebar">
+      <span id="titlebar-title">⚡ Pambo</span>
+      <div id="titlebar-controls">
+        <button id="btn-min"  aria-label="Minimizar">─</button>
+        <button id="btn-max"  aria-label="Maximizar">□</button>
+        <button id="btn-close" aria-label="Fechar">✕</button>
+      </div>
+    </div>
+
+    <div id="app">
+      <!-- Avatar / estado do assistente -->
+      <div id="avatar-area">
+        <div id="avatar" aria-label="Avatar do Pambo">
+          <div id="avatar-ring"></div>
+          <div id="avatar-core">🤖</div>
+        </div>
+        <p id="status-label">Pronto</p>
+      </div>
+
+      <!-- Histórico do chat -->
+      <div id="chat-box" role="log" aria-live="polite" aria-label="Conversa"></div>
+
+      <!-- Área de input -->
+      <div id="input-wrapper">
+        <!-- Visualizador de ondas de voz -->
+        <canvas id="waveform" width="0" height="40" aria-hidden="true"></canvas>
+
+        <div id="input-area">
+          <button id="mic-btn" title="Clique para falar" aria-label="Gravar voz" aria-pressed="false">
+            <svg id="icon-mic" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M12 1a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zm-2 4v7a2 2 0 0 0 4 0V5a2 2 0 0 0-4 0zM7 12a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.92V21h2v2H9v-2h2v-2.08A7 7 0 0 1 5 12h2z"/>
+            </svg>
+            <svg id="icon-stop" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true" style="display:none">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+            </svg>
+          </button>
+
+          <input
+            id="user-input"
+            type="text"
+            placeholder="Escreve ou fala um comando..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Campo de mensagem"
+          />
+
+          <button id="send-btn" aria-label="Enviar mensagem">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+              <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+            </svg>
+          </button>
+        </div>
+
+        <p id="voice-hint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
